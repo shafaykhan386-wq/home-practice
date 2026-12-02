@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: rgb(26, 23, 23);
+        }
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .header {
+            border: 2px solid black;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: black;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0.9;
+            height: 70px;
+            z-index: 9999;
+        }
+
+        .logo {
+            width: 100px;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 80px;
+        }
+
+        .header ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .header ul li {
+            padding: 5px 10px;
+            color: white;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .header ul li a:hover {
+            text-decoration: underline gold;
+            color: white;
+        }
+
+        .btn button {
+            border: 2px solid white;
+            padding: 5px 10px;
+            font-size: 18px;
+            background-color: gold;
+            border-radius: 10px;
+            color: black;
+            font-weight: 600;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        .main {
+            background: url(./pic.png) no-repeat center center/cover;
+            height: 530px;
+            position: absolute;
+            z-index: -1;
+            width: 100%;
+            border: 2px solid rgb(112, 101, 39);
+            box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px, rgba(0, 0, 0, 0.07) 0px 2px 4px, rgba(0, 0, 0, 0.07) 0px 4px 8px, rgba(0, 0, 0, 0.07) 0px 8px 16px, rgba(0, 0, 0, 0.07) 0px 16px 32px, rgba(0, 0, 0, 0.07) 0px 32px 64px;
+        }
+
+        .main img {
+            height: 100%;
+            width: 100%;
+        }
+
+        .main image {
+            height: 100%;
+            width: 100%;
+        }
+
+        .text {
+            position: relative;
+            top: 100px;
+            color: gold;
+            margin-left: 50px;
+            /* text-align: center; */
+        }
+
+        .text p {
+            color: white;
+        }
+
+        .text h1 {
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-weight: 400;
+            font-size: 70px;
+            font-weight: 800;
+            line-height: 1.1;
+            width: 550px;
+
+        }
+
+        .text p {
+            font-size: larger;
+            word-spacing: 2px;
+            font-weight: 500;
+            height: 190px;
+            width: 300px;
+            margin-top: 15px;
+
+        }
+
+        .text button {
+            padding: 5px 15px;
+            margin-top: px;
+            border-radius: 10px;
+            font-size: large;
+            background-color: transparent;
+            color: white;
+            border: 2px solid rgb(239, 255, 19);
+        }
+
+        .text button:hover {
+            background-color: gold;
+            color: black;
+            border: 4px solid rgb(87, 64, 8);
+        }
+
+        .tex {
+            position: relative;
+            top: 175px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700px;
+            color: white;
+            text-decoration: underline #ffd21f;
+        }
+        
+
+        .card {
+            border: 2px solid goldenrod;
+            width: 300px;
+            height: 400px;
+            border-radius: 50px;
+            position: relative;
+            top: 240px;
+            color: white;
+            display: flex;
+            transition: transform 1s ease-in;
+            /* justify-content: space-between; */
+            flex-direction: column;
+            align-items: center;
+            box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px, rgba(0, 0, 0, 0.07) 0px 2px 4px, rgba(0, 0, 0, 0.07) 0px 4px 8px, rgba(0, 0, 0, 0.07) 0px 8px 16px, rgba(0, 0, 0, 0.07) 0px 16px 32px, rgba(0, 0, 0, 0.07) 0px 32px 64px;
+        }
+        .card-element {
+            display: flex;
+            justify-content: space-around;
+            padding-bottom: 320px;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+            background-color: black;
+            color: white;
+            border: 4px solid rgb(87, 64, 8);
+            transform:rotateY(180deg)
+        }
+
+        .card .image{
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card .image img{
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-top: 5px;
+
+        }
+
+
+        .card p{
+            text-align: center;
+        }
+
+        .card button{
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: large;
+            background-color: black;
+            color: white;
+            border: 2px solid rgb(239, 255, 19);
+        }
+
+        .card button:hover{
+            background-color: gold;
+            color: black;
+            border: 4px solid rgb(87, 64, 8);
+        }
+
+        .order-form{
+            width: 90%px;
+            margin: 50px;
+            padding: 30px;
+            border: 2px solid goldenrod;
+            border-radius: 30px;
+            background-color: black;
+            gap: 30px;
+            /* text-align: center; */
+            
+        }
+
+        .order-form h1{
+            color: white;
+            margin-bottom: 20px;
+            text-decoration: underline goldenrod;
+        }
+
+        .order-form input,
+        .order-form select{
+            width: 400px;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid goldenrod;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+        }
+        .order-form .select option{
+            width: 400px;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid goldenrod;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+
+        }
+
+        .order-form button{
+            padding: 10px 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            background-color: black;
+            color: white;
+            border: 2px solid rgb(239,255,19);
+            font-size: large;
+        }
+
+        .order-form button:hover{
+            background-color: #ffd21f;
+            color: black;
+
+        }
+
+        .footer {
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 30px 0px 15px;
+            margin-top: 30px;
+            border: border 2px solid rgb(239, 255, 19);
+            ;
+        }
+
+        .footer h2 {
+            margin: 0 0 10px;
+            font-size: 25px;
+        }
+
+        .footer p {
+            margin: 8px 0;
+        }
+
+        .footer-links ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .footer-links li {
+            margin: 0 15px;
+        }
+
+        .footer-links li:hover {
+            color: beige;
+            background-color: black;
+        }
+
+        .Copyright {
+            border-top: 1px solid gray;
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+
+        /* MEGA MENU */
+
+        .header ul li {
+            position: relative;
+        }
+
+        .header ul li .mega-menu {
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            width: 750px;
+            padding: 30px;
+            background-color: #111;
+            border: 2px solid #ffd21f;
+            border-radius: 10px;
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            visibility: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            transition: all 1s ease;
+            z-index: 999;
+        }
+
+        .header ul li:hover .mega-menu {
+            transform: translateX(-50%) translateY(0);
+             opacity: 1;
+             visibility: visible;
+        }
+
+
+        .mega-menu h3 {
+            color: #ffd21f;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .mega-menu a {
+            display: flex;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 0;
+
+        }
+
+        .mega-menu a:hover {
+            color: #ffd21f;
+            padding: 0 0 8px;
+        }
+
+        .mega-menu p {
+            color: #ccc;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="header">
+
+            <div class="logo">
+                <img src="./ChatGPT Image Aug 19, 2026, 12_08_41 AM.png">
+            </div>
+
+            <ul>
+
+
+                <li>
+                    <a href="#">Home</a>
+
+                    <div class="mega-menu">
+
+                        <div>
+                            <h3> Home</h3>
+
+                            <a href="#">Home</a>
+                            <a href="#">Popular Items</a>
+                            <a href="#">Special Offers</a>
+                        </div>
+
+                        <div>
+                            <h3> Popular</h3>
+
+                            <a href="#">Best Sellers</a>
+                            <a href="#">Today's Special</a>
+                            <a href="#">Combo Deals</a>
+                        </div>
+
+                        <div>
+                            <h3>Welcome</h3>
+
+                            <p>
+                                Welcome to TasteBite.
+                                Enjoy fresh and delicious
+                                fast food.
+                            </p>
+                        </div>
+
+                    </div>
+                </li>
+
+
+
+                <li>
+                    <a href="#">Menu</a>
+
+                    <div class="mega-menu">
+
+                        <div>
+                            <h3> Burgers</h3>
+
+                            <a href="#">Classic Burger</a>
+                            <a href="#">Cheese Burger</a>
+                            <a href="#">Chicken Burger</a>
+                            <a href="#">Double patty Burger</a>
+                        </div>
+
+                        <div>
+                            <h3> Pizza</h3>
+
+                            <a href="#">Chicken Pizza</a>
+                            <a href="#">Cheese Pizza</a>
+                            <a href="#">Pepperoni Pizza</a>
+                            <a href="#">Special Pizza</a>
+                        </div>
+
+                        <div>
+                            <h3> Fast Food</h3>
+
+                            <a href="#">French Fries</a>
+                            <a href="#">Shawarma</a>
+                            <a href="#">Chicken Nuggets</a>
+                            <a href="#">Hot Wings</a>
+                        </div>
+
+                    </div>
+                </li>
+
+
+                <li>
+                    <a href="#">About Us</a>
+
+                    <div class="mega-menu">
+
+                        <div>
+                            <h3> About TasteBite</h3>
+
+                            <a href="#">Our Story</a>
+                            <a href="#">Our Mission</a>
+                            <a href="#">Our Vision</a>
+                        </div>
+
+                        <div>
+                            <h3> Why Choose Us?</h3>
+
+                            <a href="#">Fresh Ingredients</a>
+                            <a href="#">Best Quality</a>
+                            <a href="#">Affordable Prices</a>
+                            <a href="#">Fast Service</a>
+                        </div>
+
+                        <div>
+                            <h3> Our Promise</h3>
+
+                            <p>
+                                We provide fresh,
+                                tasty and high-quality
+                                food for everyone.
+                            </p>
+                        </div>
+
+                    </div>
+                </li>
+
+
+
+                <li>
+                    <a href="#">Contact Us</a>
+
+                    <div class="mega-menu">
+
+                        <div>
+                            <h3> Phone</h3>
+
+                            <a href="#">+92 3103830731</a>
+                            <a href="#">+92 3103830731</a>
+                        </div>
+
+                        <div>
+                            <h3> Email</h3>
+
+                            <a href="#">shafaykhan386@gmail.com</a>
+
+                        </div>
+
+                        <div>
+                            <h3> Location</h3>
+
+                            <a href="#">Hyderabad ltd unit no 4</u></a>
+                            <a href="#">7pm to 2am</a>
+                        </div>
+
+                    </div>
+                </li>
+
+            </ul>
+
+            <div class="btn">
+                <button>Sign Up</button>
+                <button>Login</button>
+                <button>log out</button>
+
+            </div>
+
+        </div>
+    </nav>
+    <div class="main">
+        <img src="" alt="">
+    </div>
+
+    <div class="text">
+        <b>
+            <h1>DELICIOUS FAST FOOD</h1>
+        </b>
+
+
+        <p>Fresh, hot, and delicious meals made just for you.
+            Enjoy juicy burgers, crispy fries, tasty pizzas, and your favorite fast-food flavors — all in one place.</p>
+        <button>View Menu </button>
+    </div>
+
+    <div class="tex">
+        <b>
+            <h1>Our Services</h1>
+        </b>
+    </div>
+
+    <div class="card-element">
+
+
+        <div class="card">
+
+            <div class="image">
+                <img src="./â__Pngtreeâ__burger fast food_15157646.png" alt="">
+            </div>
+
+
+            <h1>Burger</h1>
+            <br>
+
+
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur ipsum commodi aliquid modi
+                reprehenderit eos! Quae magni iste corrupti harum modi voluptatem officia fugit, tempora officiis odit,
+                odio nam magnam. Lorem</p>
+            <br>
+            <br>
+
+
+            <button>Order Now</button>
+        </div>
+
+
+        <div class="card">
+
+            <div class="image">
+                <img src="./—Pngtree—shawarma fast food_20378319.png" alt="">
+            </div>
+
+
+            <h1>Shawarma</h1>
+            <br>
+
+
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur ipsum commodi aliquid modi
+                reprehenderit eos! Quae magni iste corrupti harum modi voluptatem officia fugit, tempora officiis odit,
+                odio nam magnam.lorem</p>
+            <br>
+            <br>
+
+
+            <button>Order Now</button>
+        </div>
+
+
+
+        <div class="card">
+
+            <div class="image">
+                <img src="./vecteezy_top-view-pizza-with_24589160.png" alt="">
+            </div>
+
+
+            <h1>Pizza</h1>
+            <br>
+
+
+
+
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequatur ipsum commodi aliquid modi
+                reprehenderit eos! Quae magni iste corrupti harum modi voluptatem officia fugit, tempora officiis odit,
+                odio nam magnam.</p>
+            <br>
+            <br>
+
+
+            <button>Order Now</button>
+        </div>
+
+
+
+    </div>
+
+
+    <form class="order-form">
+        <h1>Place Your Order </h1>
+        <input type="text" placeholder="Enter Your Name">
+        <input type="email" placeholder="Enter Your Email">
+        <input type="text" placeholder="Enter Your Address">
+        <input type="Contact" placeholder="Enter Your number">
+
+        <select>
+            <option>Select Your Area/Unit</option>
+            <option>Latifabad Unit 4</option>
+            <option>Latifabad Unit 5</option>
+            <option>Latifabad Unit 6</option>
+            <option>Latifabad Unit 7</option>
+            <option>Latifabad Unit 8</option>
+        </select>
+
+        <select>
+            <option>Select Your Order</option>
+            <option>Burger</option>
+            <option>Shawarma</option>
+            <option>Pizza</option>
+>
+        </select>
+
+        <input type="number" placeholder=" Quantity">
+        <button type="submit">Place Order</button> 
+    </form>
+
+    <footer class="footer">
+        <h2>My Website</h2>
+
+        <p>Fresh Food / Fast Delivery</p>
+
+        <div class="footer-links">
+            <ul>
+                <li>Home</li>
+                <li>Product</li>
+                <li>About US</li>
+                <li>Contact Us</li>
+            </ul>
+        </div>
+
+        <p class="Copyright">
+            2026 My Website ] All Rights Reserved
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
